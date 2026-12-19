@@ -14,8 +14,8 @@ def configure(context):
         return LaunchConfiguration(name).perform(context)
 
     share = Path(get_package_share_directory('rc2027_exam'))
-    map_yaml = arg('map').strip()
-    pcd_file = arg('pcd').strip()
+    map_yaml = os.path.expanduser(arg('map').strip())
+    pcd_file = os.path.expanduser(arg('pcd').strip())
     if not map_yaml and not pcd_file:
         raise RuntimeError('请传入 map:=/path/to/maze.yaml 和/或 pcd:=/path/to/maze.pcd')
     if map_yaml and not Path(map_yaml).is_file():
