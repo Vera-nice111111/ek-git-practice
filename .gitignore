@@ -1,0 +1,17 @@
+# === ROS 2 / colcon build artifacts ===
+**/build/
+**/install/
+**/log/
+**/__pycache__/
+*.pyc
+
+# === Empty RTAB-Map databases (failed early runs, no Nodes table) ===
+rc2027_exam/rtabmap_maze*.db
+
+# === Accidental git diff dump (commit message became a filename) ===
+*add rc2027 exam files*
+
+# === OS / editor noise ===
+.DS_Store
+Thumbs.db
+*.swp
