@@ -2,7 +2,7 @@
 
 > 考核方向：**方向 A（3D 激光雷达 / 迷宫）**
 > 环境：Ubuntu 22.04 · ROS 2 Humble · Gazebo Classic 11 · RTAB-Map 0.23
-> 工作空间：`~/src/rc2027_exam`（现场评测时置于考核目录 `rc2027_exam/<姓名>_lidar/`）
+> 工作空间：`~/src/rc2027_exam`（现场评测时将整个工作空间重命名为 `<姓名>_lidar/` 并置于考核机 `rc2027_exam/` 目录下，完整保留 `src/` `maps/` `docs/` `REPORT.md`）
 
 ---
 
@@ -22,23 +22,28 @@
 ### 1.2 功能包目录结构与职责
 
 ```
-rc2027_exam/
-├── src/rc2027_exam/                 # 主功能包
-│   ├── launch/
-│   │   ├── exam_sim.launch.py              # 仿真世界（考核方提供，未改动）
-│   │   ├── student_lidar_slam.launch.py    # 【自研】建图 / 定位双模式
-│   │   └── student_lidar_nav.launch.py     # 【自研】导航节点启动
-│   ├── rc2027_exam/
-│   │   ├── student_localization_bridge.py  # 【自研】定位桥接：TF→/exam/localization/pose
-│   │   ├── student_lidar_mission.py        # 【自研】DWA 目标导航 + 安全监控
-│   │   ├── maze_geometry.py                # 迷宫图 / 四元数工具（辅助）
-│   │   └── ros_contract.py                 # 话题名 / QoS / status 常量（辅助）
-│   └── urdf/modules/lidar_module.urdf.xml  # 【自研】3D 雷达 link + Gazebo sensor
-├── config/maze_spec.yaml            # 迷宫规格（考核方提供）
+<姓名_方向>/                         # 工作空间根（现场评测时置于考核机 rc2027_exam/ 下）
+├── src/
+│   └── rc2027_exam/                 # 完整 ROS 2 功能包
+│       ├── package.xml / setup.py / setup.cfg / resource/
+│       ├── launch/
+│       │   ├── exam_sim.launch.py              # 仿真世界（考核方提供，未改动）
+│       │   ├── student_lidar_slam.launch.py    # 【自研】建图 / 定位双模式
+│       │   ├── student_lidar_nav.launch.py     # 【自研】导航节点启动
+│       │   └── view_map.launch.py              # 【自研】离线地图回放
+│       ├── rc2027_exam/
+│       │   ├── student_localization_bridge.py  # 【自研】定位桥接：TF→/exam/localization/pose
+│       │   ├── student_lidar_mission.py        # 【自研】DWA 目标导航 + 安全监控
+│       │   ├── maze_geometry.py                # 迷宫图 / 四元数工具（辅助）
+│       │   └── ros_contract.py                 # 话题名 / QoS / status 常量（辅助）
+│       ├── config/maze_spec.yaml               # 迷宫规格（考核方提供）
+│       ├── urdf/modules/lidar_module.urdf.xml  # 【自研】3D 雷达 link + Gazebo sensor
+│       ├── worlds/ / models/                   # 仿真世界与模型
+│       └── lidar_rviz.rviz                     # 雷达可视化配置
 ├── maps/
 │   ├── maze.yaml / maze.pgm         # 2D 占据栅格（map_saver_cli 导出）
 │   ├── maze.pcd                     # 3D 点云地图（RTAB-Map Database Viewer 导出）
-│   └── maze.db                      # RTAB-Map 数据库（位姿图 / 节点 / 约束）
+│   └── maze.db                      # RTAB-Map 数据库（位姿图 / 节点 / 约束，Git LFS 存储）
 ├── docs/                            # 本报告截图
 └── REPORT.md                        # 本文件
 ```
