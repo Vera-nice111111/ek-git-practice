@@ -1,1 +1,0 @@
-# ek-git-practice
