@@ -2,7 +2,7 @@
 
 > 考核方向：**方向 A（3D 激光雷达 / 迷宫）**
 > 环境：Ubuntu 22.04 · ROS 2 Humble · Gazebo Classic 11 · RTAB-Map 0.23
-> 工作空间：`~/src/rc2027_exam`（现场评测时将整个工作空间重命名为 `<姓名>_lidar/` 并置于考核机 `rc2027_exam/` 目录下，完整保留 `src/` `maps/` `docs/` `REPORT.md`）
+> 工作空间：`~/src/rc2027_exam`（现场评测时将整个工作空间重命名为 `<姓名>_lidar/` 并置于考核机 `rc2027_exam/` 目录下，完整保留 `src/` `docs/` `REPORT.md`；地图资产 `maps/` 位于 `src/rc2027_exam/maps/`）
 
 ---
 
@@ -39,13 +39,13 @@
 │       ├── config/maze_spec.yaml               # 迷宫规格（考核方提供）
 │       ├── urdf/modules/lidar_module.urdf.xml  # 【自研】3D 雷达 link + Gazebo sensor
 │       ├── worlds/ / models/                   # 仿真世界与模型
-│       └── lidar_rviz.rviz                     # 雷达可视化配置
-├── maps/
-│   ├── maze.yaml / maze.pgm         # 2D 占据栅格（map_saver_cli 导出）
-│   ├── maze.pcd                     # 3D 点云地图（RTAB-Map Database Viewer 导出）
-│   └── maze.db                      # RTAB-Map 数据库（位姿图 / 节点 / 约束，Git LFS 存储）
-├── docs/                            # 本报告截图
-└── REPORT.md                        # 本文件
+│       ├── lidar_rviz.rviz                     # 雷达可视化配置
+│       └── maps/                               # 地图资产（方向 A）
+│           ├── maze.yaml / maze.pgm            # 2D 占据栅格
+│           ├── maze.pcd                        # 3D 点云地图（RTAB-Map 导出）
+│           └── maze.db                         # RTAB-Map 数据库（位姿图 / 节点 / 约束，Git LFS）
+├── docs/                                       # 本报告截图
+└── REPORT.md                                   # 本文件
 ```
 
 **新增依赖**（系统已装，无需 pip）：`ros-humble-rtabmap-slam`（注意 Humble 新版把 `rtabmap` 节点从元包 `rtabmap_ros` 拆到了 `rtabmap_slam`）、`ros-humble-nav2-map-server`、`numpy`。
@@ -64,17 +64,17 @@ ros2 launch rc2027_exam exam_sim.launch.py \
 
 # ---- 终端2：建图（slam 模式，边开边建）----
 ros2 launch rc2027_exam student_lidar_slam.launch.py \
-    mode:=slam database_path:=/home/zxh/src/rc2027_exam/maps/maze.db
+    mode:=slam database_path:=/home/zxh/src/rc2027_exam/src/rc2027_exam/maps/maze.db
 
 # ---- 终端3：键盘遥控，开遍全迷宫 ----
 ros2 run rc2027_exam exam_teleop     # W/S 前后, A/D 转向, 空格停车, Q 退出
 
 # ---- 保存 2D 地图（建图节点运行时另开终端）----
-ros2 run nav2_map_server map_saver_cli -t /map -f ~/src/rc2027_exam/maps/maze
+ros2 run nav2_map_server map_saver_cli -t /map -f ~/src/rc2027_exam/src/rc2027_exam/maps/maze
 
 # ---- 终端2 改为：定位（localization 模式，加载已建地图）----
 ros2 launch rc2027_exam student_lidar_slam.launch.py \
-    mode:=localization database_path:=/home/zxh/src/rc2027_exam/maps/maze.db
+    mode:=localization database_path:=/home/zxh/src/rc2027_exam/src/rc2027_exam/maps/maze.db
 
 # ---- 终端4：导航节点 ----
 ros2 launch rc2027_exam student_lidar_nav.launch.py
@@ -86,7 +86,7 @@ ros2 topic pub --once --qos-durability transient_local /exam/mission/goal \
 
 # ---- 离线回放地图（可选）----
 ros2 launch rc2027_exam view_map.launch.py \
-    map:=/home/zxh/src/rc2027_exam/maps/maze.yaml pcd:=/home/zxh/src/rc2027_exam/maps/maze.pcd
+    map:=/home/zxh/src/rc2027_exam/src/rc2027_exam/maps/maze.yaml pcd:=/home/zxh/src/rc2027_exam/src/rc2027_exam/maps/maze.pcd
 ```
 
 > **操作纪律**：`teleop:=true` 依赖 xterm，本环境未装，改为独立终端运行 `exam_teleop`；每个launch 终端只负责启动+看日志，`pub`/`echo` 一律另开终端，避免误 Ctrl+C 停掉节点。

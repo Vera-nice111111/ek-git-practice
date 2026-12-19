@@ -12,10 +12,10 @@ interface (/exam/localization/pose and /path).
 Usage:
   # build a fresh map
   ros2 launch rc2027_exam student_lidar_slam.launch.py mode:=slam \
-      database_path:=/home/zxh/src/rc2027_exam/maps/maze.db
+      database_path:=/home/zxh/src/rc2027_exam/src/rc2027_exam/maps/maze.db
   # later, localize on it
   ros2 launch rc2027_exam student_lidar_slam.launch.py mode:=localization \
-      database_path:=/home/zxh/src/rc2027_exam/maps/maze.db
+      database_path:=/home/zxh/src/rc2027_exam/src/rc2027_exam/maps/maze.db
 """
 import os
 
@@ -32,7 +32,7 @@ def launch_setup(context):
 
     mode = arg('mode') or 'slam'
     database = arg('database_path') or os.path.expanduser(
-        '~/src/rc2027_exam/maps/maze.db')
+        '~/src/rc2027_exam/src/rc2027_exam/maps/maze.db')
     os.makedirs(os.path.dirname(database), exist_ok=True)
 
     rtabmap_params = {
